@@ -16,6 +16,7 @@ use lav45\activityLogger\storage\StorageInterface;
 use lav45\activityLogger\test\models\LogUser as User;
 use lav45\activityLogger\test\models\TestEntityName;
 use lav45\activityLogger\test\models\UserEventMethod;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Yii;
 use yii\base\Event;
@@ -311,10 +312,10 @@ class ActiveLogBehaviorTest extends TestCase
     }
 
     /**
-     * @dataProvider updateModelDataProvider
      * @param array $values
      * @param array $expected
      */
+    #[DataProvider('updateModelDataProvider')]
     public function testUpdateModel(array $values, array $expected): void
     {
         $model = $this->createModel();
@@ -325,7 +326,7 @@ class ActiveLogBehaviorTest extends TestCase
         $this->assertEquals($expected, $logModel->getData());
     }
 
-    public function updateModelDataProvider(): array
+    public static function updateModelDataProvider(): array
     {
         return [
             'update login' => [
@@ -838,10 +839,10 @@ class ActiveLogBehaviorTest extends TestCase
     }
 
     /**
-     * @dataProvider customGetEntityIdDataProvider
      * @param string|int|array $custom_entity_id
      * @param string|int $result_entity_id
      */
+    #[DataProvider('customGetEntityIdDataProvider')]
     public function testCustomGetEntityId($custom_entity_id, $result_entity_id): void
     {
         $model = $this->createModel();
@@ -855,7 +856,7 @@ class ActiveLogBehaviorTest extends TestCase
         $this->assertEquals($result_entity_id, $logger->getEntityId());
     }
 
-    public function customGetEntityIdDataProvider(): array
+    public static function customGetEntityIdDataProvider(): array
     {
         return [
             [1, 1],

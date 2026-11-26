@@ -9,6 +9,7 @@ use lav45\activityLogger\MessageBuilderInterface;
 use lav45\activityLogger\storage\DbStorage;
 use lav45\activityLogger\storage\DeleteCommand;
 use lav45\activityLogger\storage\MessageData;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use yii\base\Module;
 
@@ -57,10 +58,10 @@ class DefaultControllerTest extends TestCase
     }
 
     /**
-     * @dataProvider getActionCleanDataProvider
      * @param array $params
      * @param array $result
      */
+    #[DataProvider('getActionCleanDataProvider')]
     public function testActionClean(array $params, array $result): void
     {
         [$controller, $logger] = $this->createController();
@@ -69,7 +70,7 @@ class DefaultControllerTest extends TestCase
         $this->assertEquals($logger->options, $result);
     }
 
-    public function getActionCleanDataProvider(): array
+    public static function getActionCleanDataProvider(): array
     {
         return [
             'entity-name' => [

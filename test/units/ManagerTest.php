@@ -87,6 +87,7 @@ class ManagerTest extends TestCase
 
         User::deleteAll();
 
+        Yii::$app->getErrorHandler()->unregister();
         Yii::$app = $oldApp;
         Yii::$container->clear(UserInterface::class);
     }

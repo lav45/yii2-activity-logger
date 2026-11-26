@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
          bootstrap="test/bootstrap.php"
-         cacheResultFile=".cache/.phpunit.result"
+         cacheDirectory=".cache"
          colors="true"
-         verbose="true"
 >
     <testsuites>
         <testsuite name="Target Test Suite">
             <directory>test/units</directory>
         </testsuite>
     </testsuites>
-    <coverage processUncoveredFiles="true">
+    <source>
         <include>
             <directory suffix=".php">src</directory>
         </include>
@@ -22,5 +21,5 @@
             <directory suffix="Command.php">src</directory>
             <directory suffix="Event.php">src</directory>
         </exclude>
-    </coverage>
+    </source>
 </phpunit>

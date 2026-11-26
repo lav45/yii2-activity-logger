@@ -25,7 +25,7 @@
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
-        "phpunit/phpunit": "9.*",
+        "phpunit/phpunit": "11.*",
         "ext-sqlite3": "*",
         "ext-pdo": "*",
         "ext-pdo_sqlite": "*",
@@ -33,9 +33,9 @@
         "mspirkov/yii2-phpstan": "^0.18"
     },
     "scripts": {
-        "phpunit": "vendor/bin/phpunit --verbose",
+        "phpunit": "vendor/bin/phpunit",
         "phpstan": "vendor/bin/phpstan",
-        "coverage": "XDEBUG_MODE=coverage php -d zend_extension=xdebug.so vendor/bin/phpunit --verbose --coverage-html test/coverage"
+        "coverage": "XDEBUG_MODE=coverage php -d zend_extension=xdebug.so vendor/bin/phpunit --coverage-html test/coverage"
     },
     "autoload": {
         "psr-4": {
