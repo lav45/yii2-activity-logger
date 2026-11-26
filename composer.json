@@ -30,11 +30,13 @@
         "ext-pdo": "*",
         "ext-pdo_sqlite": "*",
         "phpstan/phpstan": "^2.2",
-        "mspirkov/yii2-phpstan": "^0.18"
+        "mspirkov/yii2-phpstan": "^0.18",
+        "friendsofphp/php-cs-fixer": "^3"
     },
     "scripts": {
         "phpunit": "vendor/bin/phpunit",
         "phpstan": "vendor/bin/phpstan",
+        "cs:fix": "vendor/bin/php-cs-fixer fix",
         "coverage": "XDEBUG_MODE=coverage php -d zend_extension=xdebug.so vendor/bin/phpunit --coverage-html test/coverage"
     },
     "autoload": {

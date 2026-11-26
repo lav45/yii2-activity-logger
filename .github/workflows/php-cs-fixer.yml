@@ -1,0 +1,47 @@
+name: php-cs-fixer
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'migrations/**'
+      - '.github/workflows/php-cs-fixer.yml'
+      - 'composer.json'
+      - '.php-cs-fixer.dist.php'
+
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'migrations/**'
+      - '.github/workflows/php-cs-fixer.yml'
+      - 'composer.json'
+      - '.php-cs-fixer.dist.php'
+
+jobs:
+  php-cs-fixer:
+    name: PHP CS Fixer
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Install PHP with extensions
+        uses: shivammathur/setup-php@v2
+        with:
+          extensions: intl, pdo, pdo_sqlite, sqlite3
+          php-version: 8.2
+          coverage: none
+          tools: composer:v2
+
+      - name: Install composer with dev dependencies
+        run: composer update --optimize-autoloader --classmap-authoritative --prefer-dist --no-progress --no-interaction --ansi
+
+      - name: Run PHP CS Fixer
+        run: composer cs:fix -- --dry-run --diff --show-progress=none --ansi
