@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\models;
 
@@ -71,14 +71,14 @@ class User extends ActiveRecord implements IdentityInterface, UserInterface
 
             [['status'], 'default', 'value' => self::STATUS_ACTIVE],
             [['status'], 'integer'],
-            [['status'], 'in', 'range' => array_keys($this->getStatusList())],
+            [['status'], 'in', 'range' => \array_keys($this->getStatusList())],
 
             [['arrayStatus'], 'safe'],
 
             [['company_id'], 'integer'],
             [['company_id'], 'exist',
                 'targetRelation' => 'company',
-                'targetAttribute' => 'id'
+                'targetAttribute' => 'id',
             ],
         ];
     }
@@ -142,7 +142,7 @@ class User extends ActiveRecord implements IdentityInterface, UserInterface
 
         /** @var null|ActivityLog */
         return $query
-            ->orderBy(['id' => SORT_DESC])
+            ->orderBy(['id' => \SORT_DESC])
             ->one();
     }
 
@@ -158,7 +158,7 @@ class User extends ActiveRecord implements IdentityInterface, UserInterface
 
     public function getId(): string
     {
-        return (string) $this->id;
+        return (string)$this->id;
     }
 
     public function getAuthKey()

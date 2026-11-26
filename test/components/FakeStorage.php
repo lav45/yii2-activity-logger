@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\components;
 
@@ -8,9 +8,9 @@ use lav45\activityLogger\storage\StorageInterface;
 
 class FakeStorage implements StorageInterface
 {
-    public ?MessageData $message = null;
+    public MessageData|null $message = null;
 
-    public ?DeleteCommand $command = null;
+    public DeleteCommand|null $command = null;
 
     public function save(MessageData $message): void
     {

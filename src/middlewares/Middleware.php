@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -8,10 +8,9 @@
 
 namespace lav45\activityLogger\middlewares;
 
-use Closure;
 use lav45\activityLogger\MessageBuilderInterface;
 
 interface Middleware
 {
-    public function handle(MessageBuilderInterface $builder, Closure $next): MessageBuilderInterface;
+    public function handle(MessageBuilderInterface $builder, \Closure $next): MessageBuilderInterface;
 }

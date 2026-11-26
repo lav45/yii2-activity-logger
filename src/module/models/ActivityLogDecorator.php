@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -8,7 +8,6 @@
 
 namespace lav45\activityLogger\module\models;
 
-use Yii;
 use yii\base\Model;
 
 class ActivityLogDecorator
@@ -25,10 +24,8 @@ class ActivityLogDecorator
     private array $entityModel = [];
 
     public function __construct(
-        private readonly ActivityLog $owner
-    )
-    {
-    }
+        private readonly ActivityLog $owner,
+    ) {}
 
     /**
      * @return Model|null
@@ -58,8 +55,8 @@ class ActivityLogDecorator
     public function getData(): iterable
     {
         foreach ($this->owner->getData() as $attribute => $values) {
-            if (is_string($values)) {
-                $label = is_string($attribute) ? $this->getEntityAttributeLabel($attribute) : $attribute;
+            if (\is_string($values)) {
+                $label = \is_string($attribute) ? $this->getEntityAttributeLabel($attribute) : $attribute;
                 yield $label => $values;
             } else {
                 $dataModel = $this->getDataModel()
@@ -75,8 +72,8 @@ class ActivityLogDecorator
 
     protected function getDataModel(): DataModel
     {
-        if (!is_object($this->dataModel)) {
-            $this->dataModel = Yii::createObject($this->dataModel);
+        if (!\is_object($this->dataModel)) {
+            $this->dataModel = \Yii::createObject($this->dataModel);
         }
         return $this->dataModel;
     }
@@ -92,7 +89,7 @@ class ActivityLogDecorator
     protected function getEntityAttributeFormats(): array
     {
         $entityModel = $this->getEntityModel();
-        if (null !== $entityModel && method_exists($entityModel, 'attributeFormats')) {
+        if (null !== $entityModel && \method_exists($entityModel, 'attributeFormats')) {
             return $entityModel->attributeFormats();
         }
         return [];

@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -16,9 +16,8 @@ class LogCollection
 
     public function __construct(
         private readonly ManagerInterface $logger,
-        string                            $entityName
-    )
-    {
+        string                            $entityName,
+    ) {
         $this->builder = $logger->createMessageBuilder($entityName);
     }
 
@@ -58,7 +57,7 @@ class LogCollection
 
         $message = $this->builder
             ->withData($data)
-            ->build(time());
+            ->build(\time());
 
         return $this->logger->log($message);
     }

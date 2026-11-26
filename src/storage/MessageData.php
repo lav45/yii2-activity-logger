@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -13,17 +13,17 @@ final class MessageData
     /** Alias a name target object */
     public string $entityName;
     /** ID target object */
-    public ?string $entityId = null;
+    public string|null $entityId = null;
     /** Creation date of the action */
     public int $createdAt;
     /** ID user who performed the action */
-    public ?string $userId = null;
+    public string|null $userId = null;
     /** UserName, who performed the action */
-    public ?string $userName = null;
+    public string|null $userName = null;
     /** Action performed on the object */
-    public ?string $action = null;
+    public string|null $action = null;
     /** Environment, which produced the effect */
-    public ?string $env = null;
+    public string|null $env = null;
 
     public array|string|null $data = null;
 }

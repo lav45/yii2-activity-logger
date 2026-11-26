@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 use yii\caching\DbCache;
 use yii\console\Application;
@@ -20,19 +20,19 @@ new Application([
         'db' => [
             '__class' => Connection::class,
             'dsn' => 'sqlite::memory:',
-        ]
-    ]
+        ],
+    ],
 ]);
 
 Yii::$app->runAction('migrate/up', [
     'migrationPath' => __DIR__ . '/../vendor/yiisoft/yii2/caching/migrations',
-    'interactive' => 0
+    'interactive' => 0,
 ]);
 Yii::$app->runAction('migrate/up', [
     'migrationPath' => __DIR__ . '/../migrations',
-    'interactive' => 0
+    'interactive' => 0,
 ]);
 Yii::$app->runAction('migrate/up', [
     'migrationPath' => __DIR__ . '/migrations',
-    'interactive' => 0
+    'interactive' => 0,
 ]);

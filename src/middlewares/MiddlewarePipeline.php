@@ -2,7 +2,6 @@
 
 namespace lav45\activityLogger\middlewares;
 
-use Closure;
 use lav45\activityLogger\MessageBuilderInterface;
 
 final class MiddlewarePipeline
@@ -17,11 +16,11 @@ final class MiddlewarePipeline
 
     public function handle(MessageBuilderInterface $builder): MessageBuilderInterface
     {
-        $middlewareChain = array_reduce(
-            array_reverse($this->middlewares),
-            static fn (Closure $next, Middleware $middleware): Closure =>
-                static fn (MessageBuilderInterface $builder): MessageBuilderInterface => $middleware->handle($builder, $next),
-            static fn (MessageBuilderInterface $builder): MessageBuilderInterface => $builder
+        $middlewareChain = \array_reduce(
+            \array_reverse($this->middlewares),
+            static fn(\Closure $next, Middleware $middleware): \Closure =>
+                static fn(MessageBuilderInterface $builder): MessageBuilderInterface => $middleware->handle($builder, $next),
+            static fn(MessageBuilderInterface $builder): MessageBuilderInterface => $builder,
         );
         return $middlewareChain($builder);
     }

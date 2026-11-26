@@ -1,9 +1,9 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\models;
 
-use yii\db\ActiveRecord;
 use lav45\activityLogger\ActiveLogBehavior;
+use yii\db\ActiveRecord;
 
 /**
  * Class TestEntityName

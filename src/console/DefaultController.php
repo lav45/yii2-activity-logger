@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -16,15 +16,15 @@ use yii\console\Controller;
 class DefaultController extends Controller
 {
     /** Target entity name */
-    public ?string $entityName = null;
+    public string|null $entityName = null;
     /** Entity target id */
-    public ?string $entityId = null;
+    public string|null $entityId = null;
     /** User id who performed the action */
-    public ?string $userId = null;
+    public string|null $userId = null;
     /** Action performed on the object */
-    public ?string $logAction = null;
+    public string|null $logAction = null;
     /** Environment, which produced the effect */
-    public ?string $env = null;
+    public string|null $env = null;
     /**
      * Delete older than
      * Valid values:
@@ -33,21 +33,20 @@ class DefaultController extends Controller
      * 3m - 3 month
      * 1y - 1 year
      */
-    public ?string $oldThan = null;
+    public string|null $oldThan = null;
 
     public function __construct(
         string                            $id,
         Module                            $module,
         private readonly ManagerInterface $logger,
-        array                             $config = []
-    )
-    {
+        array                             $config = [],
+    ) {
         parent::__construct($id, $module, $config);
     }
 
     public function options($actionID): array
     {
-        return array_merge(parent::options($actionID), [
+        return \array_merge(parent::options($actionID), [
             'entityName',
             'entityId',
             'userId',
@@ -59,7 +58,7 @@ class DefaultController extends Controller
 
     public function optionAliases(): array
     {
-        return array_merge(parent::optionAliases(), [
+        return \array_merge(parent::optionAliases(), [
             'o' => 'old-than',
             'a' => 'log-action',
             'eid' => 'entity-id',
@@ -91,12 +90,12 @@ class DefaultController extends Controller
         }
     }
 
-    private function parseDate(?string $str): ?int
+    private function parseDate(string|null $str): int|null
     {
         if (empty($str)) {
             return null;
         }
-        if (preg_match("/^(\d+)([hdmy]+)$/", $str, $matches)) {
+        if (\preg_match("/^(\d+)([hdmy]+)$/", $str, $matches)) {
             [, $count, $alias] = $matches;
             $aliases = [
                 'h' => 'hour',
@@ -104,7 +103,7 @@ class DefaultController extends Controller
                 'm' => 'month',
                 'y' => 'year',
             ];
-            return strtotime("-{$count} {$aliases[$alias]} 0:00:00 UTC");
+            return \strtotime("-{$count} {$aliases[$alias]} 0:00:00 UTC");
         }
         throw new \InvalidArgumentException("Invalid old-than value: '{$str}'. You can use one of the 1h, 2d, 3m or 4y");
     }

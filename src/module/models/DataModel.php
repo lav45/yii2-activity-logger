@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -10,8 +10,8 @@ namespace lav45\activityLogger\module\models;
 
 use yii\base\BaseObject;
 use yii\di\Instance;
-use yii\helpers\Html;
 use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
 use yii\i18n\Formatter;
 
 class DataModel extends BaseObject
@@ -30,7 +30,6 @@ class DataModel extends BaseObject
     }
 
     /**
-     * @param array $value
      * @return static
      */
     public function setData(array $value)
@@ -75,46 +74,40 @@ class DataModel extends BaseObject
         return $this->formattedValue($values);
     }
 
-    /**
-     * @return mixed
-     */
     protected function formattedValue(mixed $value)
     {
-        if ($this->format && is_string($this->format)) {
+        if ($this->format && \is_string($this->format)) {
             return $this->formatter->format($value, $this->format);
         }
-        if ($this->format && is_callable($this->format)) {
-            $value = call_user_func($this->format, $value);
+        if ($this->format && \is_callable($this->format)) {
+            $value = \call_user_func($this->format, $value);
             return $value ?? $this->formatter->nullDisplay;
         }
         if (null === $value) {
             return $this->formatter->nullDisplay;
         }
-        if (is_numeric($value)) {
+        if (\is_numeric($value)) {
             return $value;
         }
-        if (filter_var($value, FILTER_VALIDATE_URL)) {
+        if (\filter_var($value, \FILTER_VALIDATE_URL)) {
             return Html::a(Html::encode($value), $value, ['target' => '_blank']);
         }
-        if (is_string($value)) {
+        if (\is_string($value)) {
             if (empty($value)) {
                 return $this->formatter->nullDisplay;
             }
             return $this->formatter->asNtext($value);
         }
-        if (is_bool($value)) {
+        if (\is_bool($value)) {
             return $this->formatter->asBoolean($value);
         }
-        if (is_array($value)) {
-            $value = json_encode($value, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+        if (\is_array($value)) {
+            $value = \json_encode($value, \JSON_THROW_ON_ERROR | \JSON_PRETTY_PRINT);
             return Html::tag('pre', $value);
         }
         return $value;
     }
 
-    /**
-     * @return mixed
-     */
     protected function getValue(string $tag)
     {
         return ArrayHelper::getValue($this->data, [$tag, 'value']);

@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\models;
 
@@ -15,7 +15,7 @@ class LogInfoModel extends Model
     public function getProfile(): array
     {
         return [
-            'email' => 'david@gmail.com'
+            'email' => 'david@gmail.com',
         ];
     }
 
@@ -27,7 +27,7 @@ class LogInfoModel extends Model
         return [
             'logInfo' => [
                 '__class' => LogInfoBehavior::class,
-            ]
+            ],
         ];
     }
 }

@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -12,15 +12,15 @@ use yii\base\BaseObject;
 
 final class DeleteCommand extends BaseObject
 {
-    public ?string $entityName = null;
+    public string|null $entityName = null;
 
-    public ?string $entityId = null;
+    public string|null $entityId = null;
 
-    public ?string $userId = null;
+    public string|null $userId = null;
 
-    public ?string $action = null;
+    public string|null $action = null;
 
-    public ?string $env = null;
+    public string|null $env = null;
 
-    public ?string $oldThan = null;
+    public string|null $oldThan = null;
 }

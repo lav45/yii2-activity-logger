@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -30,9 +30,7 @@ final class ArrayStorage implements StorageInterface
         return null;
     }
 
-    public function __set(string $name, mixed $value): void
-    {
-    }
+    public function __set(string $name, mixed $value): void {}
 
     public function __isset(string $name): bool
     {

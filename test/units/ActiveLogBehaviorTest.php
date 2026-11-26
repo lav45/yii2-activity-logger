@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\units;
 
@@ -18,7 +18,6 @@ use lav45\activityLogger\test\models\TestEntityName;
 use lav45\activityLogger\test\models\UserEventMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Yii;
 use yii\base\Event;
 use yii\base\InvalidValueException;
 
@@ -38,12 +37,12 @@ class ActiveLogBehaviorTest extends TestCase
             }
         };
 
-        Yii::$container->setDefinitions([
-            ManagerInterface::class => static fn() => Yii::$app->get('activityLogger'),
-            StorageInterface::class => static fn() => Yii::$app->get('activityLoggerStorage'),
+        \Yii::$container->setDefinitions([
+            ManagerInterface::class => static fn() => \Yii::$app->get('activityLogger'),
+            StorageInterface::class => static fn() => \Yii::$app->get('activityLoggerStorage'),
             UserInterface::class => $user,
         ]);
-        Yii::$app->set('activityLogger', [
+        \Yii::$app->set('activityLogger', [
             '__class' => Manager::class,
             'middlewares' => [
                 UserMiddleware::class,
@@ -51,16 +50,13 @@ class ActiveLogBehaviorTest extends TestCase
                     'class' => EnvironmentMiddleware::class,
                     '__construct()' => ['env' => 'test'],
                 ],
-            ]
+            ],
         ]);
-        Yii::$app->set('activityLoggerStorage', [
+        \Yii::$app->set('activityLoggerStorage', [
             '__class' => DbStorage::class,
         ]);
     }
 
-    /**
-     * @return User
-     */
     private function createModel(): User
     {
         $model = new User();
@@ -78,12 +74,12 @@ class ActiveLogBehaviorTest extends TestCase
         User::deleteAll();
         ActivityLog::deleteAll();
 
-        Yii::$app->clear('activityLogger');
-        Yii::$app->clear('activityLoggerStorage');
+        \Yii::$app->clear('activityLogger');
+        \Yii::$app->clear('activityLoggerStorage');
 
-        Yii::$container->clear(ManagerInterface::class);
-        Yii::$container->clear(StorageInterface::class);
-        Yii::$container->clear(UserInterface::class);
+        \Yii::$container->clear(ManagerInterface::class);
+        \Yii::$container->clear(StorageInterface::class);
+        \Yii::$container->clear(UserInterface::class);
     }
 
     public function testCreateModelWithDefaultOptions(): void
@@ -102,12 +98,12 @@ class ActiveLogBehaviorTest extends TestCase
             }
         };
 
-        Yii::$app->set('activityLogger', [
+        \Yii::$app->set('activityLogger', [
             '__class' => Manager::class,
             'middlewares' => [
                 new UserMiddleware($user),
                 new EnvironmentMiddleware($ent),
-            ]
+            ],
         ]);
 
         $model = new User();
@@ -121,7 +117,7 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
                 'label' => 'Status',
             ],
@@ -130,10 +126,10 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
                 'label' => 'Hidden',
-            ]
+            ],
         ];
 
         $activityLog = $model->getLastActivityLog();
@@ -147,11 +143,11 @@ class ActiveLogBehaviorTest extends TestCase
 
     public function testLogUnauthorizedUser(): void
     {
-        Yii::$app->set('activityLogger', [
+        \Yii::$app->set('activityLogger', [
             '__class' => Manager::class,
             'middlewares' => [
                 new UserMiddleware(),
-            ]
+            ],
         ]);
 
         $model = new User();
@@ -165,7 +161,7 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
                 'label' => 'Status',
             ],
@@ -174,10 +170,10 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
                 'label' => 'Hidden',
-            ]
+            ],
         ];
 
         $activityLog = $model->getLastActivityLog();
@@ -208,7 +204,7 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
                 'label' => 'Status',
             ],
@@ -235,16 +231,16 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'login' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
                 'label' => 'Login',
             ],
@@ -253,36 +249,36 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
             'friend_count' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 5
+                    'value' => 5,
                 ],
-                'label' => 'Friends'
+                'label' => 'Friends',
             ],
             'salary' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 100.5
+                    'value' => 100.5,
                 ],
-                'label' => 'Salary'
+                'label' => 'Salary',
             ],
             'birthday' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => '01.01.2005'
+                    'value' => '01.01.2005',
                 ],
-                'label' => 'Birthday'
+                'label' => 'Birthday',
             ],
             'company_id' => [
                 'old' => [
@@ -291,10 +287,10 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'value' => 'Asus',
-                    'id' => 1
+                    'id' => 1,
                 ],
-                'label' => 'Company'
-            ]
+                'label' => 'Company',
+            ],
         ];
 
         $this->assertEquals($expected, $logData->getData());
@@ -311,10 +307,6 @@ class ActiveLogBehaviorTest extends TestCase
         $this->assertEquals($oldLogs, $newLogs);
     }
 
-    /**
-     * @param array $values
-     * @param array $expected
-     */
     #[DataProvider('updateModelDataProvider')]
     public function testUpdateModel(array $values, array $expected): void
     {
@@ -334,70 +326,70 @@ class ActiveLogBehaviorTest extends TestCase
                 [
                     'login' => [
                         'old' => [
-                            'value' => 'buster'
+                            'value' => 'buster',
                         ],
                         'new' => [
-                            'value' => 'nimbus'
+                            'value' => 'nimbus',
                         ],
-                        'label' => 'Login'
-                    ]
-                ]
+                        'label' => 'Login',
+                    ],
+                ],
             ],
             'update is_hidden' => [
                 ['is_hidden' => true],
                 [
                     'is_hidden' => [
                         'old' => [
-                            'value' => false
+                            'value' => false,
                         ],
                         'new' => [
-                            'value' => true
+                            'value' => true,
                         ],
                         'label' => 'Hidden',
-                    ]
-                ]
+                    ],
+                ],
             ],
             'update friend_count' => [
                 ['friend_count' => 15],
                 [
                     'friend_count' => [
                         'old' => [
-                            'value' => 5
+                            'value' => 5,
                         ],
                         'new' => [
-                            'value' => 15
+                            'value' => 15,
                         ],
-                        'label' => 'Friends'
-                    ]
-                ]
+                        'label' => 'Friends',
+                    ],
+                ],
             ],
             'update salary' => [
                 ['salary' => 150.3],
                 [
                     'salary' => [
                         'old' => [
-                            'value' => 100.5
+                            'value' => 100.5,
                         ],
                         'new' => [
-                            'value' => 150.3
+                            'value' => 150.3,
                         ],
-                        'label' => 'Salary'
-                    ]
-                ]
+                        'label' => 'Salary',
+                    ],
+                ],
             ],
             'update birthday' => [
                 ['birthday' => '03.03.2005'],
                 [
                     'birthday' => [
                         'old' => [
-                            'value' => '01.01.2005'
+                            'value' => '01.01.2005',
                         ],
                         'new' => [
-                            'value' => '03.03.2005'
+                            'value' => '03.03.2005',
                         ],
-                        'label' => 'Birthday'
-                    ]
-                ]
+                        'label' => 'Birthday',
+                    ],
+                ],
             ],
             'update status' => [
                 ['status' => User::STATUS_DISABLED],
@@ -405,15 +397,15 @@ class ActiveLogBehaviorTest extends TestCase
                     'status' => [
                         'old' => [
                             'value' => 'Active',
-                            'id' => User::STATUS_ACTIVE
+                            'id' => User::STATUS_ACTIVE,
                         ],
                         'new' => [
                             'value' => 'Disabled',
-                            'id' => User::STATUS_DISABLED
+                            'id' => User::STATUS_DISABLED,
                         ],
-                        'label' => 'Status'
-                    ]
-                ]
+                        'label' => 'Status',
+                    ],
+                ],
             ],
             'update company_id' => [
                 ['company_id' => 2],
@@ -421,43 +413,43 @@ class ActiveLogBehaviorTest extends TestCase
                     'company_id' => [
                         'old' => [
                             'value' => 'Asus',
-                            'id' => 1
+                            'id' => 1,
                         ],
                         'new' => [
                             'value' => 'HP',
-                            'id' => 2
+                            'id' => 2,
                         ],
-                        'label' => 'Company'
-                    ]
-                ]
+                        'label' => 'Company',
+                    ],
+                ],
             ],
             'update salary and company_id' => [
                 [
                     'company_id' => 2,
-                    'salary' => 150.3
+                    'salary' => 150.3,
                 ],
                 [
                     'salary' => [
                         'old' => [
-                            'value' => 100.5
+                            'value' => 100.5,
                         ],
                         'new' => [
-                            'value' => 150.3
+                            'value' => 150.3,
                         ],
-                        'label' => 'Salary'
+                        'label' => 'Salary',
                     ],
                     'company_id' => [
                         'old' => [
                             'value' => 'Asus',
-                            'id' => 1
+                            'id' => 1,
                         ],
                         'new' => [
                             'value' => 'HP',
-                            'id' => 2
+                            'id' => 2,
                         ],
-                        'label' => 'Company'
-                    ]
-                ]
+                        'label' => 'Company',
+                    ],
+                ],
             ],
         ];
     }
@@ -481,70 +473,70 @@ class ActiveLogBehaviorTest extends TestCase
             'status' => [
                 'old' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
                 'new' => [
                     'id' => null,
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'company_id' => [
                 'old' => [
                     'id' => 1,
-                    'value' => 'Asus'
+                    'value' => 'Asus',
                 ],
                 'new' => [
                     'id' => null,
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Company'
+                'label' => 'Company',
             ],
             'login' => [
                 'old' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'is_hidden' => [
                 'old' => [
-                    'value' => false
+                    'value' => false,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
             'friend_count' => [
                 'old' => [
-                    'value' => 5
+                    'value' => 5,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Friends'
+                'label' => 'Friends',
             ],
             'salary' => [
                 'old' => [
-                    'value' => 100.5
+                    'value' => 100.5,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Salary'
+                'label' => 'Salary',
             ],
             'birthday' => [
                 'old' => [
-                    'value' => '01.01.2005'
+                    'value' => '01.01.2005',
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Birthday'
-            ]
+                'label' => 'Birthday',
+            ],
         ];
         $this->assertEquals($expected, $logModels[0]->getData());
         $this->assertEquals('deleted', $logModels[0]->action);
@@ -565,7 +557,7 @@ class ActiveLogBehaviorTest extends TestCase
                 'entity_name' => $model->getEntityName(),
                 'entity_id' => $model->getEntityId(),
             ])
-            ->orderBy(['id' => SORT_ASC])
+            ->orderBy(['id' => \SORT_ASC])
             ->all();
 
         $this->assertCount(2, $logModels);
@@ -578,9 +570,9 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'company_id' => [
                 'old' => [
@@ -589,16 +581,16 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 1,
-                    'value' => 'Asus'
+                    'value' => 'Asus',
                 ],
-                'label' => 'Company'
+                'label' => 'Company',
             ],
             'login' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
                 'label' => 'Login',
             ],
@@ -607,37 +599,37 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
             'friend_count' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 5
+                    'value' => 5,
                 ],
-                'label' => 'Friends'
+                'label' => 'Friends',
             ],
             'salary' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 100.5
+                    'value' => 100.5,
                 ],
-                'label' => 'Salary'
+                'label' => 'Salary',
             ],
             'birthday' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => '01.01.2005'
+                    'value' => '01.01.2005',
                 ],
-                'label' => 'Birthday'
-            ]
+                'label' => 'Birthday',
+            ],
         ];
         $this->assertEquals($expected, $logModels[0]->getData());
         $this->assertEquals('created', $logModels[0]->action);
@@ -646,70 +638,70 @@ class ActiveLogBehaviorTest extends TestCase
             'status' => [
                 'old' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
                 'new' => [
                     'id' => null,
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'company_id' => [
                 'old' => [
                     'id' => 1,
-                    'value' => 'Asus'
+                    'value' => 'Asus',
                 ],
                 'new' => [
                     'id' => null,
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Company'
+                'label' => 'Company',
             ],
             'login' => [
                 'old' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
                 'label' => 'Login',
             ],
             'is_hidden' => [
                 'old' => [
-                    'value' => false
+                    'value' => false,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
             'friend_count' => [
                 'old' => [
-                    'value' => 5
+                    'value' => 5,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Friends'
+                'label' => 'Friends',
             ],
             'salary' => [
                 'old' => [
-                    'value' => 100.5
+                    'value' => 100.5,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Salary'
+                'label' => 'Salary',
             ],
             'birthday' => [
                 'old' => [
-                    'value' => '01.01.2005'
+                    'value' => '01.01.2005',
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Birthday'
-            ]
+                'label' => 'Birthday',
+            ],
         ];
         $this->assertEquals($expected, $logModels[1]->getData());
         $this->assertEquals('deleted', $logModels[1]->action);
@@ -727,9 +719,9 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => '01.01.2005'
+                    'value' => '01.01.2005',
                 ],
-                'label' => 'Birthday'
+                'label' => 'Birthday',
             ],
             'status' => [
                 'old' => [
@@ -738,18 +730,18 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'is_hidden' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
         ];
 
@@ -768,32 +760,32 @@ class ActiveLogBehaviorTest extends TestCase
         $expected = [
             'birthday' => [
                 'old' => [
-                    'value' => '01.01.2005'
+                    'value' => '01.01.2005',
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Birthday'
+                'label' => 'Birthday',
             ],
             'status' => [
                 'old' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
                 'new' => [
                     'id' => null,
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'is_hidden' => [
                 'old' => [
-                    'value' => false
+                    'value' => false,
                 ],
                 'new' => [
-                    'value' => null
+                    'value' => null,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
         ];
 
@@ -866,19 +858,19 @@ class ActiveLogBehaviorTest extends TestCase
                     'id' => 10,
                     'type' => 1,
                 ],
-                '{"id":10,"type":1}'
-            ]
+                '{"id":10,"type":1}',
+            ],
         ];
     }
 
     public function testDisabledLoggerBeforeStart(): void
     {
-        Yii::$app->set('activityLoggerStorage', ArrayStorage::class);
+        \Yii::$app->set('activityLoggerStorage', ArrayStorage::class);
 
         $model = $this->createModel();
         $model->setAttributes([
             'company_id' => 2,
-            'salary' => 150.3
+            'salary' => 150.3,
         ]);
         $this->assertTrue($model->save());
         $this->assertNull($model->getLastActivityLog());
@@ -890,18 +882,22 @@ class ActiveLogBehaviorTest extends TestCase
         $model = new User();
         $model->login = 'buster';
 
-        $model->on(ActiveLogBehavior::EVENT_BEFORE_SAVE_MESSAGE,
+        $model->on(
+            ActiveLogBehavior::EVENT_BEFORE_SAVE_MESSAGE,
             function (MessageEvent $event) use (&$beforeSaveFlag) {
                 $event->logData = ['info' => 'Custom info'] + $event->logData;
                 $event->logData['action'] = 'Custom action';
                 $beforeSaveFlag = true;
-            });
+            },
+        );
 
-        $model->on(ActiveLogBehavior::EVENT_AFTER_SAVE_MESSAGE,
+        $model->on(
+            ActiveLogBehavior::EVENT_AFTER_SAVE_MESSAGE,
             function ($event) use (&$afterSaveFlag) {
                 $this->assertInstanceOf(Event::class, $event);
                 $afterSaveFlag = true;
-            });
+            },
+        );
 
         /** @var bool $beforeSaveFlag */
         $beforeSaveFlag = false;
@@ -920,27 +916,27 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'is_hidden' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
             'login' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'action' => 'Custom action',
         ];
@@ -963,12 +959,12 @@ class ActiveLogBehaviorTest extends TestCase
             'info' => 'Custom info',
             'login' => [
                 'old' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
                 'new' => [
-                    'value' => 'buster2'
+                    'value' => 'buster2',
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'action' => 'Custom action',
         ];
@@ -1009,27 +1005,27 @@ class ActiveLogBehaviorTest extends TestCase
                 ],
                 'new' => [
                     'id' => 10,
-                    'value' => 'Active'
+                    'value' => 'Active',
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'is_hidden' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => false
+                    'value' => false,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
             'login' => [
                 'old' => [
                     'value' => null,
                 ],
                 'new' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'event' => 'save message',
         ];
@@ -1051,12 +1047,12 @@ class ActiveLogBehaviorTest extends TestCase
         $expected = [
             'login' => [
                 'old' => [
-                    'value' => 'buster'
+                    'value' => 'buster',
                 ],
                 'new' => [
-                    'value' => 'buster2'
+                    'value' => 'buster2',
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'event' => 'save message',
         ];
@@ -1088,7 +1084,7 @@ class ActiveLogBehaviorTest extends TestCase
                     'id' => 10,
                     'value' => 'Active',
                 ],
-                'label' => 'Status'
+                'label' => 'Status',
             ],
             'login' => [
                 'old' => [
@@ -1097,7 +1093,7 @@ class ActiveLogBehaviorTest extends TestCase
                 'new' => [
                     'value' => 'John',
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'is_hidden' => [
                 'old' => [
@@ -1106,7 +1102,7 @@ class ActiveLogBehaviorTest extends TestCase
                 'new' => [
                     'value' => false,
                 ],
-                'label' => 'Hidden'
+                'label' => 'Hidden',
             ],
         ];
 
@@ -1135,12 +1131,12 @@ class ActiveLogBehaviorTest extends TestCase
             'test' => 'test',
             'login' => [
                 'old' => [
-                    'value' => 'John'
+                    'value' => 'John',
                 ],
                 'new' => [
-                    'value' => 'buster2'
+                    'value' => 'buster2',
                 ],
-                'label' => 'Login'
+                'label' => 'Login',
             ],
             'action' => 'Custom action',
         ];
@@ -1178,10 +1174,10 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => [
                         User::STATUS_ACTIVE => $statusList[User::STATUS_ACTIVE],
                         User::STATUS_DRAFT => $statusList[User::STATUS_DRAFT],
-                    ]
+                    ],
                 ],
-                'label' => 'Status list'
-            ]
+                'label' => 'Status list',
+            ],
         ];
 
         $this->assertEquals($expected, $model->getLastActivityLog()->getData());
@@ -1203,7 +1199,7 @@ class ActiveLogBehaviorTest extends TestCase
                     'value' => [
                         User::STATUS_ACTIVE => $statusList[User::STATUS_ACTIVE],
                         User::STATUS_DRAFT => $statusList[User::STATUS_DRAFT],
-                    ]
+                    ],
                 ],
                 'new' => [
                     'id' => [
@@ -1211,10 +1207,10 @@ class ActiveLogBehaviorTest extends TestCase
                     ],
                     'value' => [
                         User::STATUS_ACTIVE => $statusList[User::STATUS_ACTIVE],
-                    ]
+                    ],
                 ],
                 'label' => 'Status list',
-            ]
+            ],
         ];
 
         $this->assertEquals($expected, $model->getLastActivityLog()->getData());
@@ -1236,14 +1232,14 @@ class ActiveLogBehaviorTest extends TestCase
                     ],
                     'value' => [
                         User::STATUS_ACTIVE => $statusList[User::STATUS_ACTIVE],
-                    ]
+                    ],
                 ],
                 'new' => [
                     'id' => null,
-                    'value' => null
+                    'value' => null,
                 ],
                 'label' => 'Status list',
-            ]
+            ],
         ];
 
         $this->assertEquals($expected, $logModels[0]->getData());

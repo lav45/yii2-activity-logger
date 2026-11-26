@@ -11,7 +11,8 @@ use yii\widgets\Pjax;
 $this->title = Yii::t('lav45/logger', 'Activity log');
 $this->params['breadcrumbs'][] = $this->title;
 
-$this->registerCss(<<<CSS
+$this->registerCss(
+    <<<CSS
 .logger-index .details {
     color: #7e7e7e;
     margin-bottom: 1.5em;
@@ -23,7 +24,7 @@ $this->registerCss(<<<CSS
     display: inline-block;
     vertical-align: top;
 }
-CSS
+CSS,
 );
 
 ?>

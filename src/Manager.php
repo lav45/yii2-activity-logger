@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -13,8 +13,6 @@ use lav45\activityLogger\middlewares\MiddlewarePipeline;
 use lav45\activityLogger\storage\DeleteCommand;
 use lav45\activityLogger\storage\MessageData;
 use lav45\activityLogger\storage\StorageInterface;
-use Throwable;
-use Yii;
 use yii\base\BaseObject;
 use yii\di\Instance;
 
@@ -27,9 +25,8 @@ class Manager extends BaseObject implements ManagerInterface
 
     public function __construct(
         private readonly StorageInterface $storage,
-        array                             $config = []
-    )
-    {
+        array                             $config = [],
+    ) {
         parent::__construct($config);
     }
 
@@ -58,7 +55,7 @@ class Manager extends BaseObject implements ManagerInterface
         try {
             $this->storage->save($message);
             return true;
-        } catch (Throwable $e) {
+        } catch (\Throwable $e) {
             $this->throwException($e);
             return false;
         }
@@ -69,17 +66,17 @@ class Manager extends BaseObject implements ManagerInterface
         try {
             $this->storage->delete($command);
             return true;
-        } catch (Throwable $e) {
+        } catch (\Throwable $e) {
             $this->throwException($e);
             return false;
         }
     }
 
-    private function throwException(Throwable $e): void
+    private function throwException(\Throwable $e): void
     {
         if ($this->debug) {
             throw $e;
         }
-        Yii::error($e->getMessage(), static::class);
+        \Yii::error($e->getMessage(), static::class);
     }
 }

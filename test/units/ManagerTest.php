@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\units;
 
@@ -12,7 +12,6 @@ use lav45\activityLogger\test\components\ExceptionStorage;
 use lav45\activityLogger\test\components\FakeStorage;
 use lav45\activityLogger\test\models\User;
 use PHPUnit\Framework\TestCase;
-use Yii;
 use yii\web\Application;
 use yii\web\User as WebUser;
 
@@ -22,7 +21,7 @@ class ManagerTest extends TestCase
      * @var int|null virtual time to be returned by mocked time() function.
      * Null means normal time() behavior.
      */
-    public static ?int $time = null;
+    public static int|null $time = null;
 
     /**
      * @return array{Manager, FakeStorage}
@@ -36,8 +35,8 @@ class ManagerTest extends TestCase
 
     public function testLogWithUser(): void
     {
-        $oldApp = clone Yii::$app;
-        Yii::$app = new Application([
+        $oldApp = clone \Yii::$app;
+        \Yii::$app = new Application([
             'id' => 'test',
             'basePath' => __DIR__,
             'components' => [
@@ -46,24 +45,24 @@ class ManagerTest extends TestCase
                 'user' => [
                     '__class' => WebUser::class,
                     'identityClass' => User::class,
-                ]
-            ]
+                ],
+            ],
         ]);
 
-        Yii::$container->set(UserInterface::class, static fn() => Yii::$app->getUser()->getIdentity());
+        \Yii::$container->set(UserInterface::class, static fn() => \Yii::$app->getUser()->getIdentity());
 
         $user = new User();
         $user->login = 'buster';
         $user->save();
 
-        Yii::$app->getUser()->setIdentity($user);
+        \Yii::$app->getUser()->setIdentity($user);
 
         [$manager, $storage] = $this->createManager();
 
         $env = 'console test 1';
         $entityName = 'test';
         $data = ['test'];
-        $time = time();
+        $time = \time();
 
         $manager->middlewares = [
             new EnvironmentMiddleware($env),
@@ -87,9 +86,9 @@ class ManagerTest extends TestCase
 
         User::deleteAll();
 
-        Yii::$app->getErrorHandler()->unregister();
-        Yii::$app = $oldApp;
-        Yii::$container->clear(UserInterface::class);
+        \Yii::$app->getErrorHandler()->unregister();
+        \Yii::$app = $oldApp;
+        \Yii::$container->clear(UserInterface::class);
     }
 
     public function testLogWithOutUser(): void
@@ -99,7 +98,7 @@ class ManagerTest extends TestCase
         $env = 'console test 2';
         $entityName = 'test';
         $data = ['test'];
-        $time = time();
+        $time = \time();
 
         $manager->middlewares = [
             new EnvironmentMiddleware($env),
@@ -135,7 +134,7 @@ class ManagerTest extends TestCase
         $this->assertNull($storage->command->oldThan);
 
         $command = new DeleteCommand([
-            'oldThan' => (string)time(),
+            'oldThan' => (string)\time(),
         ]);
         $manager->delete($command);
         $this->assertEquals($storage->command, $command);

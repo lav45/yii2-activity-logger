@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -41,7 +41,7 @@ final class MessageBuilder implements MessageBuilderInterface
         return $new;
     }
 
-    public function withAction(?string $action): self
+    public function withAction(string|null $action): self
     {
         $new = clone $this;
         $new->message->action = $action;

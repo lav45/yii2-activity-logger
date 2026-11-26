@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -31,7 +31,7 @@ class MessageBuilderTest extends TestCase
     {
         $a = new MessageData();
         $a->entityName = 'a';
-        $a->createdAt = time();
+        $a->createdAt = \time();
         $a->entityId = 'b';
         $a->userId = '1';
         $a->userName = 'name';

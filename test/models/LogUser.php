@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\models;
 
@@ -69,7 +69,7 @@ class LogUser extends User
         if ($name === 'arrayStatus') {
             $value = parent::getOldAttribute('_array_status');
             if ($value) {
-                return json_decode($value, true, 512, JSON_THROW_ON_ERROR);
+                return \json_decode($value, true, 512, \JSON_THROW_ON_ERROR);
             }
             return null;
         }
@@ -92,16 +92,16 @@ class LogUser extends User
         return parent::isAttributeChanged($name, $identical);
     }
 
-    public function getArrayStatus(): ?array
+    public function getArrayStatus(): array|null
     {
         if ($this->_array_status) {
-            return json_decode($this->_array_status, true, 512, JSON_THROW_ON_ERROR);
+            return \json_decode($this->_array_status, true, 512, \JSON_THROW_ON_ERROR);
         }
         return null;
     }
 
     public function setArrayStatus(array $data): void
     {
-        $this->_array_status = json_encode($data, JSON_THROW_ON_ERROR);
+        $this->_array_status = \json_encode($data, \JSON_THROW_ON_ERROR);
     }
 }

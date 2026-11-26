@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 return [
     // string, required, root directory of all source files

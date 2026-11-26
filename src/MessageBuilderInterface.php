@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -18,7 +18,7 @@ interface MessageBuilderInterface
 
     public function withUserName(string $name): self;
 
-    public function withAction(?string $action): self;
+    public function withAction(string|null $action): self;
 
     public function withEnv(string $env): self;
 

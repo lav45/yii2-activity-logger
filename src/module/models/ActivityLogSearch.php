@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -8,7 +8,6 @@
 
 namespace lav45\activityLogger\module\models;
 
-use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use yii\data\DataProviderInterface;
@@ -62,11 +61,11 @@ class ActivityLogSearch extends Model
     public function search(): DataProviderInterface
     {
         $query = ActivityLog::find()
-            ->orderBy(['id' => SORT_DESC]);
+            ->orderBy(['id' => \SORT_DESC]);
 
         if (!empty($this->date)) {
-            $timeZone = Yii::$app->getFormatter()->timeZone;
-            $dateFrom = strtotime("{$this->date} 00:00:00 {$timeZone}");
+            $timeZone = \Yii::$app->getFormatter()->timeZone;
+            $dateFrom = \strtotime("{$this->date} 00:00:00 {$timeZone}");
             $dateTo = $dateFrom + 86399; // + 23:59:59
             $query->andWhere(['between', 'created_at', $dateFrom, $dateTo]);
         }

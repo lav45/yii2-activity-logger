@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -9,7 +9,6 @@
 namespace lav45\activityLogger;
 
 use lav45\activityLogger\storage\DeleteCommand;
-use Yii;
 use yii\base\Behavior;
 use yii\base\InvalidConfigException;
 use yii\base\InvalidValueException;
@@ -75,7 +74,7 @@ class ActiveLogBehavior extends Behavior
 
     public bool $softDelete = false;
     /** @deprecated */
-    public ?\Closure $beforeSaveMessage = null;
+    public \Closure|null $beforeSaveMessage = null;
     /**
      * [
      *  // simple attribute
@@ -105,7 +104,7 @@ class ActiveLogBehavior extends Behavior
      * A PHP callable that replaces the default implementation of [[isEmpty()]].
      * @since 1.5.2
      */
-    public ?\Closure $isEmpty = null;
+    public \Closure|null $isEmpty = null;
     /**
      * @var \Closure|array|string custom method to getEntityName
      * the callback function must return a string
@@ -141,9 +140,8 @@ class ActiveLogBehavior extends Behavior
 
     public function __construct(
         private readonly ManagerInterface $logger,
-        array                             $config = []
-    )
-    {
+        array                             $config = [],
+    ) {
         parent::__construct($config);
     }
 
@@ -156,7 +154,7 @@ class ActiveLogBehavior extends Behavior
     {
         $result = [];
         foreach ($attributes as $attribute => $options) {
-            if (is_int($attribute)) {
+            if (\is_int($attribute)) {
                 $attribute = $options;
                 $options = [];
             }
@@ -251,18 +249,18 @@ class ActiveLogBehavior extends Behavior
         $new['id'] = $newId;
         $list = [];
 
-        if (is_array($oldId) || is_array($newId)) {
+        if (\is_array($oldId) || \is_array($newId)) {
             $list = ArrayHelper::getValue($this->owner, $listName);
         }
-        if (is_array($oldId)) {
-            $old['value'] = array_intersect_key($list, array_flip($oldId));
+        if (\is_array($oldId)) {
+            $old['value'] = \array_intersect_key($list, \array_flip($oldId));
         } elseif ($oldId !== null) {
             $old['value'] = ArrayHelper::getValue($this->owner, [$listName, $oldId]);
         } else {
             $old['value'] = null;
         }
-        if (is_array($newId)) {
-            $new['value'] = array_intersect_key($list, array_flip($newId));
+        if (\is_array($newId)) {
+            $new['value'] = \array_intersect_key($list, \array_flip($newId));
         } elseif ($newId !== null) {
             $new['value'] = ArrayHelper::getValue($this->owner, [$listName, $newId]);
         } else {
@@ -270,7 +268,7 @@ class ActiveLogBehavior extends Behavior
         }
         return [
             'old' => $old,
-            'new' => $new
+            'new' => $new,
         ];
     }
 
@@ -282,17 +280,17 @@ class ActiveLogBehavior extends Behavior
 
         /** @var \yii\db\ActiveQuery $relationQuery */
         $relationQuery = clone $this->owner->getRelation($relation);
-        if (count($relationQuery->link) > 1) {
+        if (\count($relationQuery->link) > 1) {
             throw new InvalidConfigException('Relation model can only be linked through one primary key.');
         }
         $relationQuery->primaryModel = null;
-        $idAttribute = array_keys($relationQuery->link)[0];
-        $targetId = array_filter([$oldId, $newId]);
+        $idAttribute = \array_keys($relationQuery->link)[0];
+        $targetId = \array_filter([$oldId, $newId]);
 
         $relationModels = $relationQuery
             ->where([$idAttribute => $targetId])
             ->indexBy($idAttribute)
-            ->limit(count($targetId))
+            ->limit(\count($targetId))
             ->all();
 
         if ($oldId !== null) {
@@ -307,7 +305,7 @@ class ActiveLogBehavior extends Behavior
         }
         return [
             'old' => $old,
-            'new' => $new
+            'new' => $new,
         ];
     }
 
@@ -336,13 +334,13 @@ class ActiveLogBehavior extends Behavior
     /**
      * @since 1.7.0
      */
-    public function addLog(array|string $data, ?string $action = null): bool
+    public function addLog(array|string $data, string|null $action = null): bool
     {
         $message = $this->logger->createMessageBuilder($this->getEntityName())
             ->withEntityId($this->getEntityId())
             ->withAction($action)
             ->withData($data)
-            ->build(time());
+            ->build(\time());
 
         return $this->logger->log($message);
     }
@@ -353,12 +351,12 @@ class ActiveLogBehavior extends Behavior
     public function beforeSaveMessage(array $data): array
     {
         if (null !== $this->beforeSaveMessage) {
-            Yii::warning('Property ' . self::class . '::$beforeSaveMessage is deprecated!', __METHOD__);
+            \Yii::warning('Property ' . self::class . '::$beforeSaveMessage is deprecated!', __METHOD__);
             return ($this->beforeSaveMessage)($data);
         }
         $name = self::EVENT_BEFORE_SAVE_MESSAGE;
-        if (method_exists($this->owner, $name)) {
-            Yii::warning('Method ' . $this->owner::class . '::beforeSaveMessage(array $data) is deprecated! Use event ' . self::EVENT_BEFORE_SAVE_MESSAGE, __METHOD__);
+        if (\method_exists($this->owner, $name)) {
+            \Yii::warning('Method ' . $this->owner::class . '::beforeSaveMessage(array $data) is deprecated! Use event ' . self::EVENT_BEFORE_SAVE_MESSAGE, __METHOD__);
             return $this->owner->$name($data);
         }
         return $data;
@@ -374,8 +372,8 @@ class ActiveLogBehavior extends Behavior
      */
     public function afterSaveMessage(): void
     {
-        if (method_exists($this->owner, 'afterSaveMessage')) {
-            Yii::warning('Method ' . $this->owner::class . '::afterSaveMessage() is deprecated! Use event ' . self::EVENT_AFTER_SAVE_MESSAGE, __METHOD__);
+        if (\method_exists($this->owner, 'afterSaveMessage')) {
+            \Yii::warning('Method ' . $this->owner::class . '::afterSaveMessage() is deprecated! Use event ' . self::EVENT_AFTER_SAVE_MESSAGE, __METHOD__);
             $this->owner->afterSaveMessage();
         }
     }
@@ -387,10 +385,10 @@ class ActiveLogBehavior extends Behavior
 
     public function getEntityName(): string
     {
-        if (is_string($this->getEntityName)) {
+        if (\is_string($this->getEntityName)) {
             return $this->getEntityName;
         }
-        if (is_callable($this->getEntityName)) {
+        if (\is_callable($this->getEntityName)) {
             return ($this->getEntityName)();
         }
         $class = StringHelper::basename($this->owner::class);
@@ -402,7 +400,7 @@ class ActiveLogBehavior extends Behavior
     {
         if (null === $this->getEntityId) {
             $result = $this->owner->getPrimaryKey();
-        } elseif (is_callable($this->getEntityId)) {
+        } elseif (\is_callable($this->getEntityId)) {
             $result = ($this->getEntityId)();
         } else {
             $result = $this->getEntityId;
@@ -410,11 +408,11 @@ class ActiveLogBehavior extends Behavior
         if ($this->isEmpty($result)) {
             throw new InvalidValueException('the property "entityId" can not be empty');
         }
-        if (is_array($result)) {
-            ksort($result);
-            $result = json_encode($result, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        if (\is_array($result)) {
+            \ksort($result);
+            $result = \json_encode($result, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE);
         }
-        return $result;
+        return (string)$result;
     }
 
     /**

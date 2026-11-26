@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\components;
 
@@ -12,7 +12,7 @@ use lav45\activityLogger\storage\MessageData;
 
 class FakeManager implements ManagerInterface
 {
-    public ?MessageData $message = null;
+    public MessageData|null $message = null;
 
     /** @var Middleware[] */
     public array $middlewares = [];

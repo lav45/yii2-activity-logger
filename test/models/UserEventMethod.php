@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\models;
 
@@ -13,7 +13,7 @@ class UserEventMethod extends LogUser
     public function beforeSaveMessage($data): array
     {
         $this->beforeSaveFlag = true;
-        return array_merge($data, $this->appendLogs);
+        return \array_merge($data, $this->appendLogs);
     }
 
     public function afterSaveMessage(): void

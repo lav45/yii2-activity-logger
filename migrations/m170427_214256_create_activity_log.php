@@ -1,10 +1,10 @@
-<?php
+<?php declare(strict_types=1);
 
 use yii\db\Migration;
 
 class m170427_214256_create_activity_log extends Migration
 {
-    private ?string $tableOptions = null;
+    private string|null $tableOptions = null;
 
     public function init()
     {

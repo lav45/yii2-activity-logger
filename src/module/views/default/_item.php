@@ -16,24 +16,24 @@ use yii\helpers\Url;
     $url = Url::current([
         'entityName' => $model->entity_name,
         'entityId' => null,
-        'page' => null
+        'page' => null,
     ]);
-    echo Html::a(Html::encode($model->entity_name), $url);
-    if ($model->entity_id) {
-        echo ':';
-        $url = Url::current([
-            'entityName' => $model->entity_name,
-            'entityId' => $model->entity_id,
-            'page' => null
-        ]);
-        echo Html::a(Html::encode($model->entity_id), $url);
-    }
-    ?>]
+echo Html::a(Html::encode($model->entity_name), $url);
+if ($model->entity_id) {
+    echo ':';
+    $url = Url::current([
+        'entityName' => $model->entity_name,
+        'entityId' => $model->entity_id,
+        'page' => null,
+    ]);
+    echo Html::a(Html::encode($model->entity_id), $url);
+}
+?>]
 
     <?php
-    $url = Url::current(['userId' => $model->user_id, 'page' => null]);
-    $action = Yii::t('lav45/logger', $model->action);
-    ?>
+$url = Url::current(['userId' => $model->user_id, 'page' => null]);
+$action = Yii::t('lav45/logger', $model->action);
+?>
     <?= Html::a(Html::encode($model->user_name), $url) . ' ' . Html::encode($action) ?>
 
     <span><?= Yii::$app->getFormatter()->asDatetime($model->created_at) ?></span>

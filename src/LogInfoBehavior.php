@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -60,22 +60,22 @@ class LogInfoBehavior extends Behavior
     {
         if ($data = $this->getInfoData()) {
             if (true === $this->prepend) {
-                array_unshift($event->logData, $data);
+                \array_unshift($event->logData, $data);
             } else {
                 $event->logData[] = $data;
             }
         }
     }
 
-    protected function getInfoData(): ?string
+    protected function getInfoData(): string|null
     {
         if (null === $this->template) {
             return null;
         }
-        if (is_callable($this->template)) {
+        if (\is_callable($this->template)) {
             return ($this->template)();
         }
         $callback = fn(array $matches) => ArrayHelper::getValue($this->owner, $matches[1]);
-        return preg_replace_callback('/\\{([\w\._]+)\\}/', $callback, $this->template);
+        return \preg_replace_callback('/\\{([\w\._]+)\\}/', $callback, $this->template);
     }
 }

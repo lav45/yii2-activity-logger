@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace lav45\activityLogger\test\units\console;
 
@@ -57,10 +57,6 @@ class DefaultControllerTest extends TestCase
         }
     }
 
-    /**
-     * @param array $params
-     * @param array $result
-     */
     #[DataProvider('getActionCleanDataProvider')]
     public function testActionClean(array $params, array $result): void
     {
@@ -108,31 +104,31 @@ class DefaultControllerTest extends TestCase
             'old-than' => [
                 ['old-than' => '2m'],
                 [
-                    'oldThan' => strtotime('-2 month 00:00:00')
+                    'oldThan' => \strtotime('-2 month 00:00:00'),
                 ],
             ],
             '1h' => [
                 ['_aliases' => ['o' => '1h']],
                 [
-                    'oldThan' => strtotime('-1 hour 00:00:00')
+                    'oldThan' => \strtotime('-1 hour 00:00:00'),
                 ],
             ],
             '1d' => [
                 ['_aliases' => ['o' => '1d']],
                 [
-                    'oldThan' => strtotime('-1 day 00:00:00')
+                    'oldThan' => \strtotime('-1 day 00:00:00'),
                 ],
             ],
             '2m' => [
                 ['_aliases' => ['o' => '2m']],
                 [
-                    'oldThan' => strtotime('-2 month 00:00:00')
+                    'oldThan' => \strtotime('-2 month 00:00:00'),
                 ],
             ],
             '3y' => [
                 ['_aliases' => ['o' => '3y']],
                 [
-                    'oldThan' => strtotime('-3 year 00:00:00')
+                    'oldThan' => \strtotime('-3 year 00:00:00'),
                 ],
             ],
             'all' => [
@@ -148,9 +144,9 @@ class DefaultControllerTest extends TestCase
                     'entityId' => '10',
                     'userId' => '100',
                     'action' => 'console',
-                    'oldThan' => strtotime('-2 month 00:00:00')
+                    'oldThan' => \strtotime('-2 month 00:00:00'),
                 ],
-            ]
+            ],
         ];
     }
 
@@ -202,7 +198,7 @@ class FakeManager implements ManagerInterface
 
     public function delete(DeleteCommand $command): bool
     {
-        $this->options = array_filter((array)$command);
+        $this->options = \array_filter((array)$command);
         return $this->result;
     }
 

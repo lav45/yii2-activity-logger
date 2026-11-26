@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -8,7 +8,6 @@
 
 namespace lav45\activityLogger\module;
 
-use Yii;
 use yii\i18n\PhpMessageSource;
 
 class Module extends \yii\base\Module
@@ -33,7 +32,7 @@ class Module extends \yii\base\Module
 
     private function initTranslations(): void
     {
-        Yii::$app->getI18n()->translations['lav45/logger'] = [
+        \Yii::$app->getI18n()->translations['lav45/logger'] = [
             '__class' => PhpMessageSource::class,
             'basePath' => __DIR__ . '/messages',
         ];

@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * @link https://github.com/lav45/yii2-activity-logger
  * @copyright Copyright (c) 2017 LAV45
@@ -8,10 +8,10 @@
 
 namespace lav45\activityLogger\storage;
 
-use yii\db\Query;
-use yii\db\Connection;
-use yii\di\Instance;
 use yii\base\BaseObject;
+use yii\db\Connection;
+use yii\db\Query;
+use yii\di\Instance;
 
 class DbStorage extends BaseObject implements StorageInterface
 {
@@ -27,7 +27,7 @@ class DbStorage extends BaseObject implements StorageInterface
 
     public function save(MessageData $message): void
     {
-        $data = json_encode($message->data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $data = \json_encode($message->data, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE);
 
         (new Query())
             ->createCommand($this->db)
@@ -46,7 +46,7 @@ class DbStorage extends BaseObject implements StorageInterface
 
     public function delete(DeleteCommand $command): void
     {
-        $condition = array_filter([
+        $condition = \array_filter([
             'entity_name' => $command->entityName,
             'entity_id' => $command->entityId,
             'user_id' => $command->userId,
