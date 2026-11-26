@@ -95,7 +95,8 @@ class DefaultController extends Controller
         if (empty($str)) {
             return null;
         }
-        if (\preg_match("/^(\d+)([hdmy]+)$/", $str, $matches)) {
+        $matches = [];
+        if (\preg_match("/^(\d+)([hdmy])$/", $str, $matches)) {
             [, $count, $alias] = $matches;
             $aliases = [
                 'h' => 'hour',

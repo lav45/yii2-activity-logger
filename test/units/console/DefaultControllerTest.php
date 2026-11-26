@@ -41,6 +41,13 @@ class DefaultControllerTest extends TestCase
         }
 
         try {
+            $controller->run('clean', ['old-than' => '2dd']);
+            $this->fail();
+        } catch (\Exception $e) {
+            $this->assertEquals("Invalid old-than value: '2dd'. You can use one of the 1h, 2d, 3m or 4y", $e->getMessage());
+        }
+
+        try {
             $controller->run('clean', ['old-than' => '2m']);
             $this->fail();
         } catch (\Exception $e) {
