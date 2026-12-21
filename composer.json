@@ -29,8 +29,8 @@
         "ext-sqlite3": "*",
         "ext-pdo": "*",
         "ext-pdo_sqlite": "*",
-        "phpstan/phpstan": "^2.2",
-        "mspirkov/yii2-phpstan": "^0.18",
+        "phpstan/phpstan": "^2.4",
+        "mspirkov/yii2-phpstan": "^1.0",
         "friendsofphp/php-cs-fixer": "^3"
     },
     "scripts": {
